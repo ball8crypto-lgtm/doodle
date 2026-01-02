@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doodle - Your Kid-Friendly AI Companion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --peach: #FFB8A3;
+            --cream: #FFF5F0;
+            --dark: #1a1a1a;
+            --accent: #FF8566;
+            --blue: #6B9BD1;
+            --yellow: #FFD95A;
+            --green: #A8E6CF;
+            --white: #ffffff;
+            --gray: #6b7280;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-container:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            font-family: 'Fredoka', cursive;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--accent);
+            color: white !important;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background: #ff6b47;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 133, 102, 0.3);
+        }
+
+        .nav-cta::after {
+            display: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 184, 163, 0.3) 0%, transparent 70%);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(5deg); }
+            66% { transform: translate(-20px, 20px) rotate(-5deg); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--green) 0%, #8fd9b6 100%);
+            color: var(--dark);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 24px;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Fredoka', cursive;
+            font-size: 64px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--dark);
+            animation: slideUp 0.8s ease 0.2s backwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--gray);
+            margin-bottom: 40px;
+            line-height: 1.7;
+            animation: slideUp 0.8s ease 0.4s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: slideUp 0.8s ease 0.6s backwards;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #ff6b47;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 133, 102, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--dark);
+            border: 2px solid var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: var(--dark);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            padding: 60px 0;
+            animation: slideUp 0.8s ease 0.8s backwards;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Fredoka', cursive;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 16px;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            background: linear-gradient(135deg, var(--peach) 0%, var(--accent) 100%);
+            padding: 80px 0;
+            margin: 80px 0;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .problem-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .problem-section h2 {
+            font-family: 'Fredoka', cursive;
+            font-size: 48px;
+            color: white;
+            margin-bottom: 24px;
+        }
+
+        .problem-section p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.8;
+        }
+
+        /* Features Grid */
+        .features-section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Fredoka', cursive;
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .section-header p {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--blue));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--peach), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 32px;
+        }
+
+        .feature-card h3 {
+            font-family: 'Fredoka', cursive;
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Interactive Demo */
+        .demo-section {
+            padding: 80px 0;
+            background: white;
+            border-radius: 24px;
+            margin: 80px 0;
+        }
+
+        .demo-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .chat-interface {
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 40px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-height: 500px;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 16px 20px;
+            border-radius: 12px;
+            animation: messageSlide 0.3s ease;
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.doodle {
+            background: white;
+            align-self: flex-start;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .message.user {
+            background: var(--accent);
+            color: white;
+            align-self: flex-end;
+        }
+
+        .message-header {
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .message.doodle .message-header {
+            color: var(--accent);
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 16px;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .send-button {
+            padding: 16px 32px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .send-button:hover {
+            background: #ff6b47;
+            transform: translateY(-2px);
+        }
+
+        /* Premium Section */
+        .premium-section {
+            background: linear-gradient(135deg, var(--yellow) 0%, #FFE89A 100%);
+            padding: 80px 0;
+            border-radius: 24px;
+            margin: 80px 0;
+        }
+
+        .premium-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .premium-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .premium-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .premium-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--yellow), #FFD95A);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 36px;
+        }
+
+        .premium-card h4 {
+            font-family: 'Fredoka', cursive;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .premium-card p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Mission Section */
+        .mission-section {
+            background: var(--blue);
+            padding: 80px 0;
+            border-radius: 24px;
+            margin: 80px 0;
+            text-align: center;
+        }
+
+        .mission-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .mission-section h2 {
+            font-family: 'Fredoka', cursive;
+            font-size: 48px;
+            color: white;
+            margin-bottom: 24px;
+        }
+
+        .mission-section p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-family: 'Fredoka', cursive;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--gray);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            color: var(--gray);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section-header h2,
+            .problem-section h2,
+            .mission-section h2 {
+                font-size: 36px;
+            }
+
+            .features-grid,
+            .premium-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Scroll reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo-container" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <svg class="logo-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="48" fill="#FFB8A3" stroke="#1a1a1a" stroke-width="2"/>
+                    <circle cx="35" cy="40" r="3" fill="#1a1a1a"/>
+                    <circle cx="65" cy="40" r="3" fill="#1a1a1a"/>
+                    <path d="M 30 60 Q 50 75 70 60" stroke="#1a1a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                </svg>
+                <span class="logo-text">doodle</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#x-platform">Use on X</a>
+                <a href="#demo">Try Demo</a>
+                <a href="#premium">Premium</a>
+                <a href="#mission">Mission</a>
+                <a href="https://x.com/doodledotfun" target="_blank" class="nav-cta">Chat on X Now</a>
+            </div>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">100% Free Forever</div>
+                <h1>Bringing the Daycare Home</h1>
+                <p>Meet Doodle - your child's friendly AI companion who turns every moment into a learning adventure. Available 24/7 on X (Twitter) @doodledotfun and coming soon to your favorite platforms. Homework help, creative drawings, fun conversations, and so much more.</p>
+                <div class="hero-buttons">
+                    <a href="#demo" class="btn btn-primary">Try Doodle Now</a>
+                    <a href="#features" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Free to Use</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Live on X</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">Safe</div>
+                    <div class="stat-label">Kid-Friendly</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="problem-section reveal">
+        <div class="container">
+            <div class="problem-content">
+                <h2>The Daycare Crisis in America</h2>
+                <p>Lately, the daycare business in America has been heavily scrutinized and frowned upon. Rising costs, safety concerns, and accessibility issues have left many families struggling. That's why we're bringing the daycare experience home - safely, affordably, and with Doodle, completely free. Your child deserves quality care and education, right at home.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Everything Your Child Needs</h2>
+                <p>Doodle transforms screen time into meaningful learning experiences</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">📚</div>
+                    <h3>Homework Helper</h3>
+                    <p>Doodle makes homework fun! From math to English, science to art, Doodle turns every assignment into an engaging learning experience.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Creative Artist</h3>
+                    <p>Watch your child's imagination come to life! Doodle can create custom drawings and images based on their ideas, sparking creativity.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">💬</div>
+                    <h3>Friendly Companion</h3>
+                    <p>Safe, age-appropriate conversations that keep your child engaged, curious, and learning all day long.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Everything's a Lesson</h3>
+                    <p>Whether playing games, drawing, or chatting, Doodle seamlessly weaves educational moments into everything your child loves to do.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>100% Kid-Safe</h3>
+                    <p>Designed with child safety as the top priority. Doodle is monitored, filtered, and built specifically for young learners.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🐦</div>
+                    <h3>Available on X</h3>
+                    <p>Chat with Doodle right now on X (Twitter) @doodledotfun! Doodle is online 24/7, ready to help with homework, create art, and have fun conversations.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">📱</div>
+                    <h3>Coming to App Store</h3>
+                    <p>Soon available as a mobile app! Your child can learn and play with Doodle anywhere, anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="demo-section reveal" style="background: linear-gradient(135deg, #6B9BD1 0%, #8BB5E0 100%); color: white;" id="x-platform">
+        <div class="container">
+            <div class="demo-container">
+                <div class="section-header">
+                    <h2 style="color: white;">Chat with Doodle on X Right Now</h2>
+                    <p style="color: rgba(255, 255, 255, 0.95);">Doodle is live on X (Twitter) 24/7! Head over to @doodledotfun and start chatting immediately - no downloads, no sign-ups required for the free version.</p>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="https://x.com/doodledotfun" target="_blank" class="btn btn-primary" style="font-size: 20px; padding: 20px 48px; background: white; color: #1a1a1a;">Visit @doodledotfun on X</a>
+                </div>
+                <div style="margin-top: 40px; text-align: center;">
+                    <p style="font-size: 18px; color: rgba(255, 255, 255, 0.9);">✓ Instant access &nbsp;&nbsp; ✓ No installation needed &nbsp;&nbsp; ✓ Always online</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="demo-section reveal" id="demo">
+        <div class="container">
+            <div class="demo-container">
+                <div class="section-header">
+                    <h2>Try Doodle Right Now</h2>
+                    <p>Start a conversation and see how Doodle can help your child learn</p>
+                </div>
+                <div class="chat-interface">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message doodle">
+                            <div class="message-header">Doodle</div>
+                            <div>Hi there! I'm Doodle! I'm here to help you learn, create, and have fun. What would you like to do today?</div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="Ask me anything or say hello!">
+                        <button class="send-button" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="premium-section reveal" id="premium">
+        <div class="container">
+            <div class="section-header">
+                <h2>Unlock Doodle Premium</h2>
+                <p>Advanced features for personalized learning and growth</p>
+            </div>
+            <div class="premium-grid">
+                <div class="premium-card">
+                    <div class="premium-icon">👨‍🏫</div>
+                    <h4>Personal Tutor</h4>
+                    <p>One-on-one tutoring sessions tailored to your child's learning style and pace</p>
+                </div>
+                <div class="premium-card">
+                    <div class="premium-icon">📊</div>
+                    <h4>Progress Tracking</h4>
+                    <p>Detailed insights into your child's learning journey and achievements</p>
+                </div>
+                <div class="premium-card">
+                    <div class="premium-icon">🎓</div>
+                    <h4>Advanced Lessons</h4>
+                    <p>Access to curriculum-based content and specialized subject deep-dives</p>
+                </div>
+                <div class="premium-card">
+                    <div class="premium-icon">₿</div>
+                    <h4>Pay with Crypto</h4>
+                    <p>The evolution of digital currency into real-world education. Pay securely with cryptocurrency.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mission-section reveal" id="mission">
+        <div class="container">
+            <div class="mission-content">
+                <h2>Our Mission</h2>
+                <p>100% of the funds raised by Doodle are given back to actual child daycares across the USA. When you upgrade to Doodle Premium, you're not just investing in your child's education - you're helping children in daycares nationwide get access to better resources, facilities, and care.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Doodle</h4>
+                    <p>The evolution of digital AI into the real world. Making learning fun, safe, and accessible for every child.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#features">Features</a>
+                    <a href="#demo">Try Demo</a>
+                    <a href="#premium">Premium</a>
+                    <a href="#mission">Mission</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <a href="https://x.com/doodledotfun" target="_blank">@doodledotfun on X</a>
+                    <p style="font-size: 14px; margin-top: 8px;">Chat with Doodle 24/7!</p>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Coming Soon</h4>
+                    <p>iOS App Store</p>
+                    <p>Android Play Store</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Doodle AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+
+        // Chat functionality
+        const doodleResponses = [
+            "That's a great question! Let's explore that together!",
+            "Wow, you're so curious! I love it! What else would you like to know?",
+            "Let me help you with that! Learning is so much fun!",
+            "That sounds exciting! Want to turn it into a drawing?",
+            "You're doing amazing! Keep asking questions!",
+            "I can help you with homework, create art, or just chat! What sounds fun?",
+            "Great thinking! Let's break that down step by step!",
+            "Your imagination is wonderful! Tell me more!"
+        ];
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            const chatMessages = document.getElementById('chatMessages');
+            
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user';
+            userMessage.innerHTML = `
+                <div class="message-header">You</div>
+                <div>${message}</div>
+            `;
+            chatMessages.appendChild(userMessage);
+
+            // Clear input
+            input.value = '';
+
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Add Doodle response after delay
+            setTimeout(() => {
+                const doodleMessage = document.createElement('div');
+                doodleMessage.className = 'message doodle';
+                const randomResponse = doodleResponses[Math.floor(Math.random() * doodleResponses.length)];
+                doodleMessage.innerHTML = `
+                    <div class="message-header">Doodle</div>
+                    <div>${randomResponse}</div>
+                `;
+                chatMessages.appendChild(doodleMessage);
+                
+                // Scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+        }
+
+        // Allow Enter key to send message
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
